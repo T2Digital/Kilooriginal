@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل حسابات - كيلو اوريجنال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand-info">
+                <h1 class="brand-title">كيلو اوريجنال</h1>
+                <p class="brand-subtitle">الملابس الأوروبية بالكيلو</p>
+                <div class="selected-date-info" id="selectedDateInfo"></div>
+            </div>
+            <div class="header-controls">
+                <div class="date-info">
+                    <span class="current-date" id="currentDate"></span>
+                </div>
+                <div class="data-controls">
+                    <button class="btn btn--sm btn--secondary" id="exportDataBtn">تصدير البيانات</button>
+                    <button class="btn btn--sm btn--secondary" id="importDataBtn">استيراد البيانات</button>
+                    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                </div>
+            </div>
+        </header>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="card">
+                <div class="card__body">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <div class="form-group">
+                                <label for="filterDate" class="form-label">فلتر التاريخ</label>
+                                <input type="date" id="filterDate" class="form-control">
+                            </div>
+                            <button class="btn btn--sm btn--secondary" id="todayBtn">اليوم الحالي</button>
+                        </div>
+                        <div class="filter-group">
+                            <div class="form-group">
+                                <label for="filterMonth" class="form-label">فلتر الشهر</label>
+                                <select id="filterMonth" class="form-control">
+                                    <option value="all">جميع الشهور</option>
+                                    <option value="2024-01">يناير 2024</option>
+                                    <option value="2024-02">فبراير 2024</option>
+                                    <option value="2024-03">مارس 2024</option>
+                                    <option value="2024-04">أبريل 2024</option>
+                                    <option value="2024-05">مايو 2024</option>
+                                    <option value="2024-06">يونيو 2024</option>
+                                    <option value="2024-07">يوليو 2024</option>
+                                    <option value="2024-08">أغسطس 2024</option>
+                                    <option value="2024-09">سبتمبر 2024</option>
+                                    <option value="2024-10">أكتوبر 2024</option>
+                                    <option value="2024-11">نوفمبر 2024</option>
+                                    <option value="2024-12">ديسمبر 2024</option>
+                                    <option value="2025-01">يناير 2025</option>
+                                    <option value="2025-02">فبراير 2025</option>
+                                    <option value="2025-03">مارس 2025</option>
+                                    <option value="2025-04">أبريل 2025</option>
+                                    <option value="2025-05">مايو 2025</option>
+                                    <option value="2025-06">يونيو 2025</option>
+                                    <option value="2025-07">يوليو 2025</option>
+                                    <option value="2025-08">أغسطس 2025</option>
+                                    <option value="2025-09">سبتمبر 2025</option>
+                                    <option value="2025-10">أكتوبر 2025</option>
+                                    <option value="2025-11">نوفمبر 2025</option>
+                                    <option value="2025-12">ديسمبر 2025</option>
+                                </select>
+                            </div>
+                            <button class="btn btn--sm btn--secondary" id="allMonthsBtn">جميع الشهور</button>
+                        </div>
+                        <div class="filter-group">
+                            <div class="form-group">
+                                <label for="filterPayment" class="form-label">فلتر المدفوعات</label>
+                                <select id="filterPayment" class="form-control">
+                                    <option value="all">جميع المدفوعات</option>
+                                    <option value="unpaid">لم يدفع بعد</option>
+                                    <option value="cash">دفع نقدي كامل</option>
+                                    <option value="electronic">دفع إلكتروني كامل</option>
+                                    <option value="partial">دفع جزئي</option>
+                                </select>
+                            </div>
+                            <button class="btn btn--sm btn--secondary" id="allPaymentsBtn">جميع المدفوعات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="statistics-section">
+            <div class="stats-container">
+                <!-- Daily Statistics -->
+                <div class="stats-box daily-stats">
+                    <h3>الإحصائيات اليومية</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="dailyTotalSales">0</div>
+                            <div class="stat-label">مبيعات اليوم</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="dailyTotalKilos">0</div>
+                            <div class="stat-label">كيلو اليوم</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="dailyTotalPaid">0</div>
+                            <div class="stat-label">مدفوع اليوم</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="dailyAccountsCount">0</div>
+                            <div class="stat-label">عدد الحسابات</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overall Statistics -->
+                <div class="stats-box overall-stats">
+                    <h3>الإحصائيات الشاملة</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="overallTotalSales">0</div>
+                            <div class="stat-label">إجمالي المبيعات</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="overallTotalKilos">0</div>
+                            <div class="stat-label">إجمالي الكيلو</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="overallTotalPaid">0</div>
+                            <div class="stat-label">إجمالي المدفوع</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="overallTotalRemaining">0</div>
+                            <div class="stat-label">إجمالي المتبقي</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add New Account Form -->
+        <section class="add-account-section">
+            <div class="card">
+                <div class="card__body">
+                    <h2>إضافة حساب جديد</h2>
+                    <form id="accountForm" class="account-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName" class="form-label">اسم العميل</label>
+                                <input type="text" id="customerName" class="form-control" placeholder="أدخل اسم العميل" required>
+                            </div>
+                        </div>
+                        
+                        <div class="kilo-sections">
+                            <!-- Normal Kilo Section -->
+                            <div class="kilo-section">
+                                <h4>الكيلو العادي - 590 جنيه</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="normalPrice" class="form-label">السعر</label>
+                                        <input type="number" id="normalPrice" class="form-control" placeholder="أدخل السعر" step="0.01" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">عدد الكيلو المحسوب</label>
+                                        <div class="price-display" id="normalKiloDisplay">0.0 كيلو</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sport Kilo Section -->
+                            <div class="kilo-section">
+                                <h4>الكيلو السبورت - 890 جنيه</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sportPrice" class="form-label">السعر</label>
+                                        <input type="number" id="sportPrice" class="form-control" placeholder="أدخل السعر" step="0.01" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">عدد الكيلو المحسوب</label>
+                                        <div class="price-display" id="sportKiloDisplay">0.0 كيلو</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Total Section -->
+                            <div class="total-section">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">إجمالي السعر</label>
+                                        <div class="price-display total-display" id="totalPriceDisplay">0 جنيه</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">إجمالي الكيلو</label>
+                                        <div class="price-display total-display" id="totalKiloDisplay">0.0 كيلو</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="paymentType" class="form-label">نوع الدفع</label>
+                                <select id="paymentType" class="form-control" required>
+                                    <option value="">اختر نوع الدفع</option>
+                                    <option value="unpaid">لم يدفع بعد</option>
+                                    <option value="cash">دفع نقدي كامل</option>
+                                    <option value="electronic">دفع إلكتروني كامل</option>
+                                    <option value="partial">دفع جزئي</option>
+                                </select>
+                            </div>
+                            <div class="form-group partial-payment-field" id="partialPaymentField" style="display: none;">
+                                <label for="paidAmount" class="form-label">المبلغ المدفوع</label>
+                                <input type="number" id="paidAmount" class="form-control" placeholder="أدخل المبلغ المدفوع" step="0.01" min="0">
+                                <div class="remaining-amount" id="remainingAmount">المتبقي: 0 جنيه</div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <button type="submit" class="btn btn--primary btn--full-width">إضافة الحساب</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accounts Table -->
+        <section class="accounts-section">
+            <div class="card">
+                <div class="card__body">
+                    <div class="section-header">
+                        <h2>جدول الحسابات</h2>
+                        <div class="section-actions">
+                            <button class="btn btn--sm btn--outline" id="clearAllBtn">مسح جميع البيانات</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="accounts-table" id="accountsTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>اسم العميل</th>
+                                    <th>كيلو عادي</th>
+                                    <th>سعر عادي</th>
+                                    <th>كيلو سبورت</th>
+                                    <th>سعر سبورت</th>
+                                    <th>إجمالي كيلو</th>
+                                    <th>إجمالي سعر</th>
+                                    <th>نوع الدفع</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accountsTableBody">
+                                <tr class="empty-state">
+                                    <td colspan="11">لا توجد حسابات مسجلة بعد</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal hidden" id="editModal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تعديل الحساب</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" class="edit-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editCustomerName" class="form-label">اسم العميل</label>
+                            <input type="text" id="editCustomerName" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="kilo-sections">
+                        <!-- Normal Kilo Section -->
+                        <div class="kilo-section">
+                            <h4>الكيلو العادي - 590 جنيه</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editNormalPrice" class="form-label">السعر</label>
+                                    <input type="number" id="editNormalPrice" class="form-control" step="0.01" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">عدد الكيلو المحسوب</label>
+                                    <div class="price-display" id="editNormalKiloDisplay">0.0 كيلو</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sport Kilo Section -->
+                        <div class="kilo-section">
+                            <h4>الكيلو السبورت - 890 جنيه</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editSportPrice" class="form-label">السعر</label>
+                                    <input type="number" id="editSportPrice" class="form-control" step="0.01" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">عدد الكيلو المحسوب</label>
+                                    <div class="price-display" id="editSportKiloDisplay">0.0 كيلو</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Total Section -->
+                        <div class="total-section">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">إجمالي السعر</label>
+                                    <div class="price-display total-display" id="editTotalPriceDisplay">0 جنيه</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">إجمالي الكيلو</label>
+                                    <div class="price-display total-display" id="editTotalKiloDisplay">0.0 كيلو</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editPaymentType" class="form-label">نوع الدفع</label>
+                            <select id="editPaymentType" class="form-control" required>
+                                <option value="unpaid">لم يدفع بعد</option>
+                                <option value="cash">دفع نقدي كامل</option>
+                                <option value="electronic">دفع إلكتروني كامل</option>
+                                <option value="partial">دفع جزئي</option>
+                            </select>
+                        </div>
+                        <div class="form-group edit-partial-payment-field" id="editPartialPaymentField" style="display: none;">
+                            <label for="editPaidAmount" class="form-label">المبلغ المدفوع</label>
+                            <input type="number" id="editPaidAmount" class="form-control" step="0.01" min="0">
+                            <div class="remaining-amount" id="editRemainingAmount">المتبقي: 0 جنيه</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn--primary btn--full-width">حفظ التعديلات</button>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn btn--secondary btn--full-width" id="cancelEdit">إلغاء</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
